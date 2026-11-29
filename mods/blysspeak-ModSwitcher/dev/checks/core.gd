@@ -117,6 +117,8 @@ func _check_mouse_stays() -> void:
 	var list: Control = w.get_node("Column/Body/ListScroll/List")
 	var row: Control = list.get_child(list.get_child_count() - 1)
 	var row_pos: Vector2 = row.get_global_transform_with_canvas() * (row.size * 0.5)
+	# Picking a row rebuilds the list, so the row node is freed by the time we look: keep its name.
+	var row_name: StringName = row.name
 	for pressed in [true, false]:
 		var pick := InputEventMouseButton.new()
 		pick.button_index = MOUSE_BUTTON_LEFT
@@ -128,7 +130,7 @@ func _check_mouse_stays() -> void:
 		await _hook.frames(2)
 	await _hook.frames(3)
 	Signals.menu_set.disconnect(spy)
-	var row_ok: bool = is_instance_valid(w) and mod.window() == w and "Row_" + w.picked() == row.name
+	var row_ok: bool = is_instance_valid(w) and mod.window() == w and "Row_" + w.picked() == row_name
 	still_open = still_open and row_ok
 	mod.close_window()
 	await _hook.frames(2)

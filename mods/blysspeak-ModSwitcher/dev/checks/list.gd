@@ -109,20 +109,41 @@ func _check_switch() -> void:
 	await _click_row(OPERATOR)
 	var banner: Control = _w.get_node("Column/Banner")
 	var banner_before: bool = banner.visible
-	var check: CheckButton = _card("Switch")
-	check.button_pressed = false
-	await _hook.frames(3)
+	var mod: Node = _hook.get_parent()
+	# A real mouse press and release on the switch, as the player flips it (Operator makes buttons fire on the press).
+	await _mouse_click(_card("Switch"))
+	var open_after_off: bool = is_instance_valid(_w) and mod.window() == _w
 	var off_store: bool = not ModLoaderStore.mod_data[OPERATOR].is_active
 	var off_file: bool = _profile_active(OPERATOR) == false
 	var banner_on: bool = banner.visible and _w.get_node("Column/Banner").find_child("Restart", true, false).visible
 	var row_state: String = _row(OPERATOR).find_child("State", true, false).text
-	check = _card("Switch")
-	check.button_pressed = true
-	await _hook.frames(3)
+	await _mouse_click(_card("Switch"))
+	var open_after_on: bool = is_instance_valid(_w) and mod.window() == _w
 	var back_file: bool = _profile_active(OPERATOR) == true
 	var banner_off: bool = not banner.visible
-	_hook.report(_names()[3], not banner_before and off_store and off_file and banner_on and row_state in ["выключен", "off"] and back_file and banner_off,
-		"banner_before=%s off_store=%s off_file=%s banner_on=%s row_state=%s back_file=%s banner_off=%s" % [banner_before, off_store, off_file, banner_on, row_state, back_file, banner_off])
+	_hook.report(_names()[3], not banner_before and off_store and off_file and banner_on and row_state in ["выключен", "off"] and back_file and banner_off and open_after_off and open_after_on,
+		"banner_before=%s off_store=%s off_file=%s banner_on=%s row_state=%s back_file=%s banner_off=%s open_after_off=%s open_after_on=%s" % [banner_before, off_store, off_file, banner_on, row_state, back_file, banner_off, open_after_off, open_after_on])
+
+
+func _mouse_click(target: Control) -> void:
+	if target == null:
+		return
+	var pos: Vector2 = target.get_global_transform_with_canvas() * (target.size * 0.5)
+	var motion := InputEventMouseMotion.new()
+	motion.position = pos
+	motion.global_position = pos
+	_hook.get_viewport().push_input(motion)
+	await _hook.frames(2)
+	for pressed in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = pressed
+		click.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+		click.position = pos
+		click.global_position = pos
+		_hook.get_viewport().push_input(click)
+		await _hook.frames(2)
+	await _hook.frames(3)
 
 
 func _check_self_locked() -> void:
