@@ -15,6 +15,31 @@ Requires Godot Mod Loader 7.0.1 (shipped with Upload Labs 3.0.16).
 
 ## For mod authors: show your mod and its settings
 
+### Getting into the list
+
+There is no registration, API call or dependency on Mod Switcher. The list is `ModLoaderStore.mod_data`: every mod Mod Loader found, a zip in the game's `mods/` folder or a Steam Workshop item, with a `manifest.json`. A switched-off mod stays in the list, marked off, so the player can switch it back on.
+
+For the mod to load and get a proper card:
+
+- the mod id is `namespace-name` from the manifest, and the folder inside the zip has exactly that name (`mods-unpacked/someone-MyMod/`);
+- `version_number` is semver (`1.0.0`);
+- when Mod Loader rejects the manifest, the reason is in its log and the mod cannot be switched on.
+
+The card shows these manifest fields:
+
+| card | manifest field | when it is empty |
+|---|---|---|
+| name | `name` | the mod id |
+| version | `version_number` | nothing |
+| author | `extra.godot.authors`, joined by ", " | nothing |
+| description | `description` | nothing |
+| game version line | `extra.godot.compatible_game_version` | "game version not stated" |
+| settings | `extra.godot.config_schema` | "This mod has no settings" |
+
+Mod Switcher itself and a mod Mod Loader marks as locked are shown as always on: their switch is not offered.
+
+### Picture and settings
+
 Your mod needs no code for Mod Switcher. It needs three things in its folder, all standard Mod Loader fields plus two keys:
 
 1. `icon.png`, 256x256, in the root of the mod folder (next to `manifest.json`). No file: a square with the first letter of the mod name is shown instead.
@@ -122,7 +147,17 @@ MIT, see [LICENSE](LICENSE).
 
 ### Автору мода
 
-Кода для менеджера писать не нужно. В папке мода нужны три вещи:
+Регистрироваться, вызывать API или зависеть от менеджера не нужно. Список берётся из `ModLoaderStore.mod_data`: это каждый мод с `manifest.json`, который нашёл Mod Loader, zip в папке `mods/` игры или предмет Steam Workshop. Выключенный мод остаётся в списке с отметкой «выключен», чтобы его можно было включить обратно.
+
+Чтобы мод загрузился и карточка была полной:
+
+- id мода `namespace-name` из манифеста, и папка внутри zip называется ровно так (`mods-unpacked/someone-MyMod/`);
+- `version_number` в semver (`1.0.0`);
+- если Mod Loader отклонил манифест, причина в его логе, и такой мод не включится.
+
+Карточка берёт из манифеста: имя `name` (пусто: id мода), версию `version_number`, авторов `extra.godot.authors` через запятую, описание `description`, строку версии игры `extra.godot.compatible_game_version` (пусто: «версия игры не указана»), настройки `extra.godot.config_schema` (пусто: «У мода нет настроек»). Сам менеджер и мод, который Mod Loader пометил как locked, показаны «нельзя выключить», переключателя у них нет.
+
+Кода для менеджера писать не нужно. Для картинки и настроек в папке мода нужны три вещи:
 
 1. `icon.png` 256x256 в корне папки мода рядом с `manifest.json`. Нет файла: показывается квадрат с первой буквой имени.
 2. `compatible_game_version` в `manifest.json`, например `["3.0.16"]`.

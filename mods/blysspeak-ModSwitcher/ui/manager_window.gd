@@ -66,6 +66,14 @@ func _notification(what: int) -> void:
 		reload()
 
 
+# Godot passes a wheel event up past MOUSE_FILTER_STOP (so outer scroll containers can scroll), and an unaccepted one ends in
+# camera_2d.gd handle_unhandled_input, which zooms the desktop under the window. The scroll lists inside get it first.
+func _gui_input(event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]:
+		accept_event()
+
+
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or (event as InputEventKey).keycode != KEY_ESCAPE:
 		return
@@ -508,7 +516,12 @@ func _on_switch(on: bool, mod_id: String, check: CheckButton) -> void:
 	var sound: Node = get_node_or_null("/root/Sound")
 	if sound != null:
 		sound.play("click_toggle2")
-	reload()
+	# The card is not rebuilt: that would free the switch still holding the mouse press, and the release would fall through to
+	# camera_2d.gd, which closes the menu on an unhandled click. The switch, the list and the banner are updated in place.
+	_rows = ModList.rows(ModList.from_store(ModLoaderStore.mod_data), SELF_ID)
+	check.text = I18n.t("mod_on" if on else "mod_off")
+	_build_list()
+	_update_banner()
 
 
 func _update_banner() -> void:

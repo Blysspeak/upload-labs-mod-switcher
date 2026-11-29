@@ -1,7 +1,7 @@
 {
 	"name": "ModSwitcher",
 	"namespace": "blysspeak",
-	"version_number": "0.1.0",
+	"version_number": "0.1.1",
 	"description": "Mod Switcher / Переключатель модов. EN: switch installed mods on and off right in the game and change their settings. Settings > Preferences > Mods > Open: the list of mods on the left, the card of the picked mod on the right with its picture, description, author, version and the game version it was made for. Switching a mod takes effect after a restart, which the window offers at once; a setting applies at once. RU: включение и выключение модов и их настройки прямо в игре. Настройки > Preferences > Моды > Открыть: слева список модов, справа карточка выбранного с картинкой, описанием, автором, версией и версией игры, для которой он сделан. Включение и выключение действует после перезапуска, окно сразу его предлагает; настройка применяется сразу.",
 	"website_url": "https://github.com/Blysspeak/upload-labs-mod-switcher",
 	"dependencies": [],
