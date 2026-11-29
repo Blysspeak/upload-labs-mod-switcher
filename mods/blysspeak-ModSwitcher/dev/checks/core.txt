@@ -1,0 +1,4 @@
+core: the Mods row stands in Preferences after the font or language block
+core: Open shows one manager window, Esc closes it
+core: a click and the wheel over the window stay in the window
+core: texts follow the game language

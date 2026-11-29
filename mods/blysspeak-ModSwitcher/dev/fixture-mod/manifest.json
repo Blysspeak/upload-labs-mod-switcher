@@ -1,0 +1,32 @@
+{
+	"name": "SwitcherFixture",
+	"namespace": "blysspeak",
+	"version_number": "1.2.3",
+	"description": "Test mod of Mod Switcher: a schema with every supported type.\nSecond line of the description.",
+	"website_url": "",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"authors": ["blysspeak", "fixture"],
+			"incompatibilities": [],
+			"optional_dependencies": [],
+			"load_before": [],
+			"compatible_game_version": ["2.2.12"],
+			"compatible_mod_loader_version": ["7.0.1"],
+			"config_schema": {
+				"$schema": "https://json-schema.org/draft/2020-12/schema",
+				"type": "object",
+				"properties": {
+					"flag": {"type": "boolean", "default": true, "title": "Flag", "title_ru": "Флаг", "description": "A switch", "description_ru": "Переключатель"},
+					"count": {"type": "integer", "default": 5, "minimum": 0, "maximum": 10, "title": "Count", "title_ru": "Количество"},
+					"speed": {"type": "number", "default": 1.5, "minimum": 0.5, "maximum": 3.0, "multipleOf": 0.5, "title": "Speed"},
+					"free": {"type": "integer", "default": 42, "title": "Free number"},
+					"mode": {"type": "string", "default": "b", "enum": ["a", "b", "c"], "title": "Mode", "title_ru": "Режим"},
+					"label": {"type": "string", "default": "hi", "maxLength": 8, "title": "Label"},
+					"nested": {"type": "object", "default": {}, "title": "Nested"}
+				}
+			},
+			"tags": []
+		}
+	}
+}

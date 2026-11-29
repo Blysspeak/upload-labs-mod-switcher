@@ -1,0 +1,5 @@
+list: every loaded mod has a row, picking it shows its card with version, author and description
+list: the fixture mod shows its icon.png, a mod without one shows the letter placeholder
+list: a mod made for another game version shows the yellow game line with the current version
+list: switching a mod off writes is_active false to the profile and shows the restart banner, switching back hides it
+list: the manager row cannot be switched off

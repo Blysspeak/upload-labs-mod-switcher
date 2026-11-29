@@ -1,0 +1,5 @@
+settings: the test mod's schema shows one control per property
+settings: a change is saved to the user config, made current and current_config_changed fires
+settings: an invalid value is refused and the field goes back
+settings: Defaults writes the schema defaults
+settings: Operator shows six switches with Russian titles, flipping rts brings the vanilla tools back
